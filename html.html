@@ -521,16 +521,16 @@
 
 <main id="main"></main>
 
-<div class="modal" id="modal" data-act="closemodal">
-  <div class="modal-box" onclick="event.stopPropagation()">
+<div class="modal" id="modal">
+  <div class="modal-box">
     <div class="row sp">
       <div class="h" id="m-title" style="margin:0">일본어 안내 카드</div>
-      <button class="x" data-act="closemodal" style="font-size:24px">✕</button>
+      <button type="button" class="x" data-act="closemodal" style="font-size:24px">✕</button>
     </div>
     <div class="sub" id="m-sub" style="margin-top:4px">현지 직원이나 기사님께 이 화면을 그대로 보여주세요.</div>
     <div class="jp-big" id="m-jp"></div>
     <div class="sub" id="m-ko" style="font-weight:600;color:var(--tx)"></div>
-    <button class="btn p" style="width:100%;margin-top:16px" data-act="closemodal">닫기</button>
+    <button type="button" class="btn p" style="width:100%;margin-top:16px" data-act="closemodal">닫기</button>
   </div>
 </div>
 
@@ -1542,6 +1542,10 @@
   });
 
   document.addEventListener("click", function(e){
+    if (e.target && e.target.id === "modal") {
+      $("modal").classList.remove("open");
+      return;
+    }
     var el = e.target.closest("[data-act]");
     if (!el) return;
     var a = el.getAttribute("data-act");
